@@ -59,21 +59,26 @@ header{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0);b
 .mq{background:var(--or);color:#000;overflow:hidden;white-space:nowrap;user-select:none}
 .mt{display:flex;width:max-content;animation:mq 32s linear infinite}
 .mt div{display:flex;align-items:center;flex:none}
-.mt span{font:800 clamp(4.5rem,15vw,12rem)/.92 var(--disp);letter-spacing:-.05em;padding:.04em 0 .1em}
+.mt span{font:800 clamp(4.5rem,min(15vw,19vh),12rem)/.92 var(--disp);letter-spacing:-.05em;padding:.04em 0 .1em}
 .mt i{width:clamp(.8rem,2.4vw,1.8rem);height:clamp(.8rem,2.4vw,1.8rem);background:#000;margin-inline:clamp(1.2rem,4vw,3.5rem);flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- Hero ---------- */
-.hero{min-height:calc(100svh - var(--hh) - clamp(4.5rem,15vw,12rem));display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(3rem,8vw,6rem)}
+.hero{min-height:calc(100svh - var(--hh) - clamp(4.5rem,min(15vw,19vh),12rem));display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(3rem,8vw,6rem)}
 h1{font-size:clamp(2.5rem,6.6vw,6.5rem);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
 .ln{display:block;overflow:hidden;padding-bottom:.1em}
 .ln span{display:block;transform:translateY(110%);animation:up .95s var(--ease) forwards;animation-delay:calc(var(--i)*.14s + .15s)}
 .ln.a{color:var(--or)}
 @keyframes up{to{transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.lede,.cta,.disc{animation:fade .8s var(--ease) both}
+.lede,.cta,.disc,.hc{animation:fade .8s var(--ease) both}
 .lede{animation-delay:.65s;max-width:36rem;margin-top:1.75rem;color:rgba(243,238,226,.82);font-size:clamp(1rem,1.5vw,1.15rem)}
-.cta{animation-delay:.8s;display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 clamp(2.5rem,6vw,4rem)}
+.cta{animation-delay:.8s;display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 .75rem}
+.hc{animation-delay:.88s;display:flex;flex-wrap:wrap;gap:0 1.6rem;margin:0 0 clamp(2.5rem,6vw,4rem)}
+.hc a{display:inline-flex;align-items:center;min-height:2.75rem;font-size:.95rem;color:var(--cream);text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:.3em;transition:color .2s}
+@media(hover:hover){.hc a:hover{color:var(--or)}}
+@media(max-width:400px){.btn{padding:.8rem 1.05rem}.cta{gap:.6rem}}
+@media(max-height:700px){.hero{padding-top:1.5rem}.lede{margin-top:1.1rem}.cta{margin-top:1.25rem}h1{font-size:clamp(2.2rem,6.6vw,6.5rem)}.mt span{font-size:3.6rem}}
 .btn{display:inline-flex;align-items:center;min-height:3rem;padding:.8rem 1.6rem;border:1px solid var(--cream);text-decoration:none;font-weight:500;transition:background .25s,color .25s,border-color .25s}
 .btn.p{background:var(--or);color:#000;border-color:var(--or)}
 @media(hover:hover){.btn:hover{background:var(--cream);color:#000;border-color:var(--cream)}}
@@ -149,6 +154,10 @@ dd{margin:.2rem 0 0;max-width:34rem}
 @media(hover:hover){.chip:hover{border-color:var(--or)}}
 #tp .gq{font:600 clamp(1.2rem,2.2vw,1.6rem)/1.25 var(--disp);letter-spacing:-.02em;margin-top:1.2rem;color:var(--or);animation:fade .35s var(--ease)}
 #tp .rule{margin-top:1.2rem}
+#tp .sl{margin-top:1.8rem}
+#tp .sl+.gates{margin-top:.6rem}
+#tp .sbody{animation:fade .4s var(--ease)}
+#tp .sbody .items{margin-top:1rem}
 .phases{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin-top:1.6rem;counter-reset:ph}
 .phases li{counter-increment:ph;border:1px solid rgba(243,238,226,.4);padding:.45rem .9rem;font-size:.92rem}
 .phases li::before{content:counter(ph) " · ";color:var(--or)}
@@ -244,6 +253,7 @@ footer a:hover{color:var(--or)}
   </h1>
   <p class="lede">Product engineer. I build with AI coding agents, then read, test and fix every line before it reaches a user.</p>
   <div class="cta"><a class="btn p" href="#projects">See what I’ve shipped</a><a class="btn" href="#contact">Get in touch</a></div>
+  <p class="hc" id="hc"></p>
   <ul class="disc" aria-label="Focus areas"><li>Full-stack</li><li>Developer tools</li><li>Productivity</li><li>Web3</li></ul>
 </section>
 
@@ -310,7 +320,8 @@ const DATA = {
       text: "Every build follows my LUCID Build Constitution: production-grade quality and self-contained delivery. The same standard applies in every session, so the output doesn’t depend on how the AI feels that day." },
     { tab: "Review and own", head: "I review, verify and own the result",
       text: "AI drafts. I check what it produces, test it, and fix what it gets wrong. I can explain every decision in the codebase.",
-      example: "" },
+      example: "",
+      stories: [] /* add: { title: "", wrong: "", caught: "", fix: "" } */ },
     { tab: "Built on a phone", head: "A constraint became my workflow",
       text: "I build from my phone. Termux on Android is my development environment, and I treat that limit as a design rule, not an excuse.",
       items: [["Where", "Termux on my Android phone."], ["How", "Spec first, AI working inside that structure, and every build held to the LUCID Build Constitution: production-grade, with self-contained delivery."], ["What came out of it", "The Termux tool suite: four tools, a sales site and payment links, all built under that constraint."]],
@@ -390,7 +401,8 @@ function showTab(i, user) {
   const gates = p.gates ? `<div class="gates" role="group" aria-label="The three gates">${p.gates.map((g, k) => `<button class="chip" aria-pressed="${k === 0}" data-k="${k}">${g[0]}</button>`).join("")}</div><p class="gq" aria-live="polite">${p.gates[0][1]}</p>` : "";
   const phases = p.phases ? `<ol class="phases">${p.phases.map(x => `<li>${x}</li>`).join("")}</ol>` : "";
   const items = p.items ? `<dl class="items">${p.items.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl>` : "";
-  tp.innerHTML = `<h3>${p.head}</h3><p class="tx">${p.text}</p>${gates}${p.rule ? `<p class="rule mono">${p.rule}</p>` : ""}${phases}${items}${p.example ? `<p class="eg"><span class="mono">Example</span><br>${p.example}</p>` : ""}${p.note ? `<p class="note">${p.note}</p>` : ""}`;
+  const stories = p.stories && p.stories.length ? `<p class="mono sl">AI mistakes I caught</p><div class="gates" role="group" aria-label="AI mistakes I caught">${p.stories.map((st, k) => `<button class="chip" aria-pressed="${k === 0}" data-s="${k}">${st.title}</button>`).join("")}</div><div class="sbody" aria-live="polite"></div>` : "";
+  tp.innerHTML = `<h3>${p.head}</h3><p class="tx">${p.text}</p>${stories}${gates}${p.rule ? `<p class="rule mono">${p.rule}</p>` : ""}${phases}${items}${p.example ? `<p class="eg"><span class="mono">Example</span><br>${p.example}</p>` : ""}${p.note ? `<p class="note">${p.note}</p>` : ""}`;
   if (p.gates) {
     const gq = tp.querySelector(".gq"), chips = [...tp.querySelectorAll(".chip")];
     chips.forEach(c => c.addEventListener("click", () => {
@@ -398,6 +410,12 @@ function showTab(i, user) {
       gq.textContent = p.gates[c.dataset.k][1];
       gq.style.animation = "none"; void gq.offsetWidth; gq.style.animation = "";
     }));
+  }
+  if (p.stories && p.stories.length) {
+    const sb = tp.querySelector(".sbody"), sc = [...tp.querySelectorAll(".chip[data-s]")];
+    const show = k => { const st = p.stories[k]; sb.innerHTML = `<dl class="items"><dt>What AI got wrong</dt><dd>${st.wrong}</dd><dt>How I caught it</dt><dd>${st.caught}</dd><dt>The fix</dt><dd>${st.fix}</dd></dl>`; sb.style.animation = "none"; void sb.offsetWidth; sb.style.animation = ""; };
+    sc.forEach(c => c.addEventListener("click", () => { sc.forEach(x => x.setAttribute("aria-pressed", x === c)); show(+c.dataset.s); }));
+    show(0);
   }
   tp.classList.remove("in"); void tp.offsetWidth; tp.classList.add("in");
   if (user) tabs[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
@@ -429,6 +447,7 @@ showPhone(0);
 const c = DATA.contact;
 const cl = [c.email && `<a href="mailto:${c.email}">${c.email}</a>`, c.whatsapp && `<a href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener">WhatsApp ${c.whatsappLabel || ""}</a>`].filter(Boolean);
 $("#links").innerHTML = cl.length ? cl.join("") : '<span class="mono">Contact details coming soon.</span>';
+$("#hc").innerHTML = cl.filter((_, i) => i < 2).join("");
 
 /* ---- Mobile menu ---- */
 const mb = $("#mb"), menu = $("#menu");
